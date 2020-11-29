@@ -12,3 +12,6 @@ Es soll die Möglichkeit geben, einen „Lüftmodus“ zu aktivieren. Dieser dau
 Der ESP soll die Messwerte nicht nur zur direkten rot/grün-Anzeige nutzen sondern auch speichern. Dazu gibt es zwei Stufen:
 1. Wenn er mit dem Internet verbunden ist (WLAN), sollen die Messwerte auf einen Server gepusht werden (IOT, http-API, Hosting NAS?)
 2. Wenn kein Internet verfügbar ist, sollen die Daten in einen Puffer geschrieben werden. Ist das über einen angeschlossenen USB-Stick möglich?
+
+### 2.3 User Interface
+
