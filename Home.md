@@ -6,7 +6,7 @@ Es soll eine CO2-Ampel gebaut werden, die eine Anzeige über die Luftqualität e
 Der ESP liest alle paar Minuten den Luftqualitäts-Sensor aus und entscheidet, ob die Luft gut ist. Bei guter Luftqualität leuchtet eine grüne LED und bei schlechter Luftqualität eine rote (aus Gründen der Stromsparsamkeit können die LEDs auch periodisch blinken). 
 
 ### 2.1 Lüft-Modus
-Es soll die Möglichkeit geben, einen „Lüftmodus“ zu aktivieren. Dieser dauert z.B. 5 Minuten und in dieser Zeit wird die Luftqualität alle paar Sekunden gemessen, sodass eine schnellere Rückmeldung möglich ist (siehe oben: Normale Messung alle paar Minuten)
+Es soll die Möglichkeit geben, einen „Lüftmodus“ zu aktivieren. Dazu muss ein Taster gedrückt werden. Der Liftmodus dauert z.B. 5 Minuten und in dieser Zeit wird die Luftqualität alle paar Sekunden gemessen, sodass eine schnellere Rückmeldung möglich ist (siehe oben: Normale Messung alle paar Minuten). Während der Lüftmodus aktiv ist leuchtet eine grüne LED.
 
 ### 2.2 Langzeitmessung
 Der ESP soll die Messwerte nicht nur zur direkten rot/grün-Anzeige nutzen sondern auch speichern. Dazu gibt es zwei Stufen:
