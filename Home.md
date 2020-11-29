@@ -14,4 +14,4 @@ Der ESP soll die Messwerte nicht nur zur direkten rot/grün-Anzeige nutzen sonde
 2. Wenn kein Internet verfügbar ist, sollen die Daten in einen Puffer geschrieben werden. Ist das über einen angeschlossenen USB-Stick möglich?
 
 ### 2.3 User Interface
-
+[[/images/CO2-Ampel-UI.png|UI der CO2 Ampel]]
