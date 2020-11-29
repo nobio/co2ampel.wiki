@@ -1,1 +1,14 @@
 # CO2 Ampel - Weihnachtsprojekt 2020
+## Beschreibung
+Es soll eine CO2-Ampel gebaut werden, die eine Anzeige über die Luftqualität enthält und warnt, wenn die Luftqualität sinkt und der Raum gelüftet werden sollte.
+
+## Realisierung
+Der ESP liest alle paar Minuten den Luftqualitäts-Sensor aus und entscheidet, ob die Luft gut ist. Bei guter Luftqualität leuchtet eine grüne LED und bei schlechter Luftqualität eine rote (aus Gründen der Stromsparsamkeit können die LEDs auch periodisch blinken). 
+
+### Lüft-Modus
+Es soll die Möglichkeit geben, einen „Lüftmodus“ zu aktivieren. Dieser dauert z.B. 5 Minuten und in dieser Zeit wird die Luftqualität alle paar Sekunden gemessen, sodass eine schnellere Rückmeldung möglich ist (siehe oben: Normale Messung alle paar Minuten)
+
+### Langzeitmessung
+Der ESP soll die Messwerte nicht nur zur direkten rot/grün-Anzeige nutzen sondern auch speichern. Dazu gibt es zwei Stufen:
+1. Wenn er mit dem Internet verbunden ist (WLAN), sollen die Messwerte auf einen Server gepusht werden (IOT, http-API, Hosting NAS?)
+2. Wenn kein Internet verfügbar ist, sollen die Daten in einen Puffer geschrieben werden. Ist das über einen angeschlossenen USB-Stick möglich?
