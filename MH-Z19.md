@@ -6,3 +6,4 @@ Der MH-Z19B-Kohlendioxidgassensor (im Folgenden als Sensor bezeichnet) ist ein i
 
 ## Software
 * [Arduino MHZ Library](https://www.arduino.cc/reference/en/libraries/mh-z-co2-sensors/)
+* [Beispiel](https://esp8266-server.de/CO2Ampel.html)
