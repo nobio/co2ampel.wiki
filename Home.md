@@ -4,27 +4,41 @@ Es soll eine CO2-Ampel gebaut werden, die eine Anzeige über die Luftqualität e
 
 Der ESP liest alle paar Minuten den Luftqualitäts-Sensor aus und entscheidet, ob die Luft gut ist. Bei guter Luftqualität leuchtet eine grüne LED und bei schlechter Luftqualität eine rote (aus Gründen der Stromsparsamkeit können die LEDs auch periodisch blinken). 
 
+Der entscheidende Parameter, der gemesen wird, ist der **IAQ**: **I**ndoor **A**ir **Q**uality (Index). Üblicherweise wird er wie folgt kategorisiert:
+[[/images/IAQ Categories.jpeg|IAQ-Kategorien]]
+
+
 ## 2 User Interface
 [[/images/CO2-Ampel-UI.png|UI der CO2 Ampel]]
+
+Element                            | Beschreibung
+-----------------------------------|-----------------------------------------
+LED Status (grün)                  | Gibt den Status des Programms an: RampUp-Phase: schnell blinken, Lüftmodus: langsam blinken, Normal: aus
+LED Luftqualität schlecht (rot)    | IAQ > 150: LED on, IAQ < 150: LED off
+LED Luftqualität gut (grün)        | IAQ < 150: LED on, IAQ > 150: LED off
 
 ## 3 Progammablauf
 [[/images/program-flow.svg|Programmablauf]]
 
 ### 2.1 Ramp-Up Phase
-Während der Aufheizphase des BME680 (ca. 5 Minuten) sind Messergebnisse nicht sinnvoll verwertbar. Daher (siehe 2.5 Programmablauf) wird in der Ramp-Up Phase (Status) die Messung ausgesetzt
+Während der Aufheizphase des BME680 (ca. 5 Minuten) nach Einschalten des ESP sind Messergebnisse nicht sinnvoll verwertbar. Daher (siehe 2.5 Programmablauf) wird in der Ramp-Up Phase (Status) die Messung ausgesetzt. Die Status-LED blinkt schnell.
 
-### 2.2 Lüft-Modus
-Es soll die Möglichkeit geben, einen „Lüftmodus“ zu aktivieren. Dazu muss ein Taster gedrückt werden. Der Liftmodus dauert z.B. 5 Minuten und in dieser Zeit wird die Luftqualität alle paar Sekunden gemessen, sodass eine schnellere Rückmeldung möglich ist (siehe oben: Normale Messung alle paar Minuten). Während der Lüftmodus aktiv ist leuchtet eine grüne LED.
+Allerdings wird regelmäßig (1min) die `IAQ-Accuracy` gemessen. Diese kann 4 Werte annehmen:
 
-### 2.3 Langzeitmessung
-Der ESP soll die Messwerte nicht nur zur direkten rot/grün-Anzeige nutzen sondern auch speichern. Dazu gibt es zwei Stufen:
-1. Wenn er mit dem Internet verbunden ist (WLAN), sollen die Messwerte auf einen Server gepusht werden (IOT, http-API, Hosting NAS?)
-2. Wenn kein Internet verfügbar ist, sollen die Daten in einen Puffer geschrieben werden. Ist das über einen angeschlossenen USB-Stick möglich?
+IAQ-Accuracy         | Beschreibung
+---------------------|------------------------------------------------------
+0                    | Könnte entweder bedeuten: Die BSEC wurde gerade gestartet, und der Sensor stabilisiert sich (dies dauert normalerweise 5 min im LP-Modus oder 20min im ULP-Modus); oder es gab eine Zeitverletzung (d.h. die BSEC wurde zu früh oder zu spät gerufen), die durch eine Warnung/Fehlerflagge der BSEC angezeigt werden sollte,
+1                    | Die Hintergrundgeschichte der BSEC ist unsicher. Dies bedeutet in der Regel, dass die Gassensordaten zu stabil waren, als dass die BSEC ihre Referenzen klar definieren konnte
+2                    | Die BSEC hat neue Kalibrierdaten gefunden und wird derzeit kalibriert
+3                    | Die BSEC wurde erfolgreich kalibriert
 
+Hat die `IAQ-Accuracy` einen Wert von 3, wird der Status in den Modus `MEASURE` gesetzt, ansonsten in den Modus `RAMPUP`.
 
+### 2.2 Messung
+Ist der Status im Modus `MEASURE`, wird alle 1min eine Messung durchgeführt (Timer). Die Messwerte werden über WLAN an einen Server geschickt (MQTT oder Rest-API) um später ausgewertet werden zu können. 
+Wird ein `IAQ`-Wert > 150 gemessen, leuchtet die "Schlechte Luftqualität"-LED (rot). Ansonsten die "Gute Luftqualität"-LED (grün). Die Status-LED ist in dieser Phase aus.
 
-* IAQ-Accuracy = 0 könnte entweder bedeuten: Die BSEC wurde gerade gestartet, und der Sensor stabilisiert sich (dies dauert normalerweise 5 min im LP-Modus oder 20min im ULP-Modus),
-* es gab eine Zeitverletzung (d.h. die BSEC wurde zu früh oder zu spät gerufen), die durch eine Warnung/Fehlerflagge der BSEC angezeigt werden sollte,
-* IAQ-Accuracy = 1 bedeutet, dass die Hintergrundgeschichte der BSEC unsicher ist. Dies bedeutet in der Regel, dass die Gassensordaten zu stabil waren, als dass die BSEC ihre Referenzen klar definieren konnte,
-* IAQ Accuracy = 2 bedeutet, dass die BSEC neue Kalibrierdaten gefunden hat und derzeit kalibriert,
-* IAQ-Accuracy = 3 bedeutet, dass die BSEC erfolgreich kalibriert wurde.
+(**Achtung**: Siehe 2.1: Wird die `IAQ-Accuracy`mit einem Wert < 3 gemessen, erfolgt keine normale Messung mehr)
+
+### 2.3 Lüft-Modus
+Wird der Taster "Lüften" gedrückt, z.B. weil die rote LED leuchtet, wird der Status in den Modus `VENTILATE` gesetzt. Dies bewirkt, dass die IAQ-Messung in einem kürzeren Zyklus (alle 10s) erfolgt. Währenddessen blinkt die Status-LED schnell.
