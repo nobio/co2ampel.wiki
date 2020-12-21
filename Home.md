@@ -15,3 +15,10 @@ Der ESP soll die Messwerte nicht nur zur direkten rot/grün-Anzeige nutzen sonde
 
 ### 2.3 User Interface
 [[/images/CO2-Ampel-UI.png|UI der CO2 Ampel]]
+
+
+* IAQ-Accuracy = 0 könnte entweder bedeuten: Die BSEC wurde gerade gestartet, und der Sensor stabilisiert sich (dies dauert normalerweise 5 min im LP-Modus oder 20min im ULP-Modus),
+* es gab eine Zeitverletzung (d.h. die BSEC wurde zu früh oder zu spät gerufen), die durch eine Warnung/Fehlerflagge der BSEC angezeigt werden sollte,
+* IAQ-Accuracy = 1 bedeutet, dass die Hintergrundgeschichte der BSEC unsicher ist. Dies bedeutet in der Regel, dass die Gassensordaten zu stabil waren, als dass die BSEC ihre Referenzen klar definieren konnte,
+* IAQ Accuracy = 2 bedeutet, dass die BSEC neue Kalibrierdaten gefunden hat und derzeit kalibriert,
+* IAQ-Accuracy = 3 bedeutet, dass die BSEC erfolgreich kalibriert wurde.
