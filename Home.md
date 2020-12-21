@@ -17,7 +17,7 @@ Der ESP soll die Messwerte nicht nur zur direkten rot/grün-Anzeige nutzen sonde
 [[/images/CO2-Ampel-UI.png|UI der CO2 Ampel]]
 
 ### 2.4 Progammablauf
-![](/images/program-flow.svg)
+[[/images/program-flow.svg|Programmablauf]]
 
 
 * IAQ-Accuracy = 0 könnte entweder bedeuten: Die BSEC wurde gerade gestartet, und der Sensor stabilisiert sich (dies dauert normalerweise 5 min im LP-Modus oder 20min im ULP-Modus),
