@@ -4,7 +4,7 @@ Es soll eine CO2-Ampel gebaut werden, die eine Anzeige über die Luftqualität e
 
 Der ESP liest alle paar Minuten den Luftqualitäts-Sensor aus und entscheidet, ob die Luft gut ist. Bei guter Luftqualität leuchtet eine grüne LED und bei schlechter Luftqualität eine rote (aus Gründen der Stromsparsamkeit können die LEDs auch periodisch blinken). 
 
-Der entscheidende Parameter, der gemesen wird, ist der **IAQ**: **I**ndoor **A**ir **Q**uality (Index). Üblicherweise wird er wie folgt kategorisiert:
+Der entscheidende Parameter, der gemesen wird, ist der `IAQ`: **I**ndoor **A**ir **Q**uality (Index). Üblicherweise wird er wie folgt kategorisiert:
 [[/images/IAQ Categories.jpeg|IAQ-Kategorien]]
 
 
