@@ -8,7 +8,7 @@ Der entscheidende Parameter, der gemesen wird, ist der **IAQ**: **I**ndoor **A**
 [[/images/IAQ Categories.jpeg|IAQ-Kategorien]]
 
 
-## 2 User Interface
+## 2. User Interface
 [[/images/CO2-Ampel-UI.png|UI der CO2 Ampel]]
 
 Element                            | Beschreibung
@@ -17,7 +17,7 @@ LED Status (grün)                  | Gibt den Status des Programms an: RampUp-P
 LED Luftqualität schlecht (rot)    | IAQ > 150: LED on, IAQ < 150: LED off
 LED Luftqualität gut (grün)        | IAQ < 150: LED on, IAQ > 150: LED off
 
-## 3 Progammablauf
+## 3. Progammablauf
 [[/images/program-flow.svg|Programmablauf]]
 
 ### 2.1 Ramp-Up Phase
