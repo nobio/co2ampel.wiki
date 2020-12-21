@@ -18,7 +18,7 @@ LED Luftqualität schlecht (rot)    | IAQ > 150: LED on, IAQ < 150: LED off
 LED Luftqualität gut (grün)        | IAQ < 150: LED on, IAQ > 150: LED off
 
 ## 3. Progammablauf
-[[/images/program-flow.svg|Programmablauf]]
+[[/images/program-flow.png|Programmablauf]]
 
 ### 2.1 Ramp-Up Phase
 Während der Aufheizphase des BME680 (ca. 5 Minuten) nach Einschalten des ESP sind Messergebnisse nicht sinnvoll verwertbar. Daher (siehe 2.5 Programmablauf) wird in der Ramp-Up Phase (Status) die Messung ausgesetzt. Die Status-LED blinkt schnell.
