@@ -42,3 +42,6 @@ Wird ein `IAQ`-Wert > 150 gemessen, leuchtet die "Schlechte Luftqualität"-LED (
 
 ### 2.3 Lüft-Modus
 Wird der Taster "Lüften" gedrückt, z.B. weil die rote LED leuchtet, wird der Status in den Modus `VENTILATE` gesetzt. Dies bewirkt, dass die IAQ-Messung in einem kürzeren Zyklus (alle 10s) erfolgt. Währenddessen blinkt die Status-LED schnell.
+
+## 4. Schaltung
+[[/images/ESP8266-NodeMCU-kit-12-E-pinout-gpio-pin.png|Programmablauf]]
