@@ -85,7 +85,7 @@
         <bpmn:targetRef>DataObjectReference_0ani8n5</bpmn:targetRef>
       </bpmn:dataOutputAssociation>
     </bpmn:task>
-    <bpmn:exclusiveGateway id="Gateway_09y2j0e" name="IAQ-Acc &#62;= 3">
+    <bpmn:exclusiveGateway id="Gateway_09y2j0e" name="IAQ-Acc != 0">
       <bpmn:incoming>Flow_1emqa7k</bpmn:incoming>
       <bpmn:outgoing>Flow_0a1zmg8</bpmn:outgoing>
       <bpmn:outgoing>Flow_01tmpy0</bpmn:outgoing>
@@ -325,7 +325,7 @@ Status = RampUp: Timer = 1h</bpmn:text>
       <bpmndi:BPMNShape id="Gateway_09y2j0e_di" bpmnElement="Gateway_09y2j0e" isMarkerVisible="true">
         <dc:Bounds x="995" y="617" width="50" height="50" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="1056" y="635" width="67" height="14" />
+          <dc:Bounds x="1058" y="635" width="63" height="14" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Activity_1mzux8n_di" bpmnElement="Activity_1mzux8n">
