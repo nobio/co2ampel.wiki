@@ -44,9 +44,7 @@ Wird ein `IAQ`-Wert > 150 gemessen, leuchtet die "Schlechte Luftqualität"-LED (
 Wird der Taster "Lüften" gedrückt, z.B. weil die rote LED leuchtet, wird der Status in den Modus `VENTILATE` gesetzt. Dies bewirkt, dass die IAQ-Messung in einem kürzeren Zyklus (alle 10s) erfolgt. Währenddessen blinkt die Status-LED schnell.
 
 ## 4. Schaltung
-[[/images/ESP8266-NodeMCU-kit-12-E-pinout-gpio-pin.png|Programmablauf]]
-
-## Verschaltung
+### 4.1 Verschaltung
 PIN ESP8622 NodeMCU | Port bme680 | Bemerkung
 --------------------|-------------|-------------------------------
 3V                  | VCC         | Spannung
@@ -57,10 +55,11 @@ D4                  | SCK         | SCK/SCL (I2C Communication)
 D6                  | -           | LED (grün)
 D7                  | -           | LED (rot)
 
-## Belegung
+### 4.2 ESP8622 NodeMCU
+[[/images/ESP8266-NodeMCU-kit-12-E-pinout-gpio-pin.png|Programmablauf]]
+
+### 4.3 BME680 (BlueDot)
 [Data Sheet](https://www.bluedot.space/tutorials/air-quality-measurement-with-the-bme680/)
-
-
 
 PIN     | Beschreibung
 --------|----------------
