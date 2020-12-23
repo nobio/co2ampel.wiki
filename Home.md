@@ -55,8 +55,10 @@ D4                  | SCK         | SCK/SCL (I2C Communication)
 D6                  | -           | LED (grün)
 D7                  | -           | LED (rot)
 
+[[/images/CO2Ampel_Steckplatine.png|Fritzing Schaltlayout]]
+
 ### 4.2 ESP8622 NodeMCU
-[[/images/ESP8266-NodeMCU-kit-12-E-pinout-gpio-pin.png|Programmablauf]]
+[[/images/ESP8266-NodeMCU-kit-12-E-pinout-gpio-pin.png|ESP8622 NodeMCU]]
 
 ### 4.3 BME680 (BlueDot)
 [Data Sheet](https://www.bluedot.space/tutorials/air-quality-measurement-with-the-bme680/)
