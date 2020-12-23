@@ -45,3 +45,30 @@ Wird der Taster "Lüften" gedrückt, z.B. weil die rote LED leuchtet, wird der S
 
 ## 4. Schaltung
 [[/images/ESP8266-NodeMCU-kit-12-E-pinout-gpio-pin.png|Programmablauf]]
+
+## Verschaltung
+PIN ESP8622 NodeMCU | Port bme680 | Bemerkung
+--------------------|-------------|-------------------------------
+3V                  | VCC         | Spannung
+GND                 | GND         | Masse
+GND                 | SDO         | Masse (SDO/ADR)
+D3                  | SDI         | SDI/SDA (I2C Communication)
+D4                  | SCK         | SCK/SCL (I2C Communication)
+D6                  | -           | LED (grün)
+D7                  | -           | LED (rot)
+
+## Belegung
+[Data Sheet](https://www.bluedot.space/tutorials/air-quality-measurement-with-the-bme680/)
+
+
+
+PIN     | Beschreibung
+--------|----------------
+CS	|Chip select pin for SPI communication 
+VCC	|Powers the sensor                     
+SDI/SDA |(MISO) pin for SPI communication (SDA pin for I2C communication)
+SCK     |pin for SPI communication (SCL pin for I2C communication)
+GND	|Common GND                            
+SDO	|SDO (MOSI) pin for SPI communication  
+
+![BME680](https://images-na.ssl-images-amazon.com/images/I/81wu9ce2WPL._SL1500_.jpg)
