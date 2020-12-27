@@ -76,16 +76,22 @@ SDO	|SDO (MOSI) pin for SPI communication
 ![BME680](https://images-na.ssl-images-amazon.com/images/I/81wu9ce2WPL._SL1500_.jpg)
 
 ### 4.4 Potentiometer zum Einstellen des Triggerlevel
-Um den Triggerlevel zur Laufzeit einstellen zu können, wird ein Timmerpoti verwendet. Es wird mit 3V und GND verbunden sowie mit dem Analog-Inputpin `A0`. Über diesen werden in der Software Werte zwischen 0 und 1024 geschrieben. Der Folgende Algorithmus wird angewandt:
+Um den Triggerlevel zur Laufzeit einstellen zu können, wird ein Timmerpoti verwendet. Es wird mit 3V und GND verbunden sowie mit dem Analog-Inputpin `A0`. Über diesen werden in der Software Werte zwischen 0 und 1024 geschrieben. 
 
-  * Analog read value: [0; 1024]
-    * iaq value:         [0; 500]
-    * delta = max-min
-    * offset = 150 - delta/2
-    * 
-    * trigger value sould be trimmed between [100; 200] => f(x) = analog * delta / 1024 + offset
-    * 
-    * Example 1: offset = 100, delta = 100 => f(x)=analog * x/10,24 + 100
-    * Example 2: offset = 130, delta = 40  => f(x)=analog * x/25,6 + 130
-    * Example 3: offset = 50,  delta = 200 => f(x)=analog * x/5,12 + 50
-    */
+Der Folgende **Algorithmus** wird angewandt: Der IAQ-Wert wird mit einem berechneten Triggerlevel verglichen. Dieser kann um den Mittelpunkt 150 eingestellt werden. Wie weit er sich "entfernen" kann, bestimmen die Parameter `offset` und `delta'. Dabei gilt:
+
+> `delta = max - min`
+
+> `offset = 150 - delta/2`
+
+> `Eingangswert = I` [0; 1024]
+
+> `triggervalue t = t(I) = offset + I * delta / 1024`
+
+Derzeit ist eingestellt (Sourcecode): 
+```
+    float delta = 100.0;
+    float offset = 150.0 - delta / 2;
+
+    float triggerValue = analogRead(POTI_PIN) * delta / 1024.0 + offset;
+```
