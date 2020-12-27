@@ -54,6 +54,7 @@ D3                  | SDI         | SDI/SDA (I2C Communication)
 D4                  | SCK         | SCK/SCL (I2C Communication)
 D6                  | -           | LED (grün)
 D7                  | -           | LED (rot)
+A0                  | -           | Potentiomenter zum Einstellen des Triggerlevels
 
 [[/images/CO2Ampel_Steckplatine.png|Fritzing Schaltlayout]]
 
@@ -73,3 +74,18 @@ GND	|Common GND
 SDO	|SDO (MOSI) pin for SPI communication  
 
 ![BME680](https://images-na.ssl-images-amazon.com/images/I/81wu9ce2WPL._SL1500_.jpg)
+
+### 4.4 Potentiometer zum Einstellen des Triggerlevel
+Um den Triggerlevel zur Laufzeit einstellen zu können, wird ein Timmerpoti verwendet. Es wird mit 3V und GND verbunden sowie mit dem Analog-Inputpin `A0`. Über diesen werden in der Software Werte zwischen 0 und 1024 geschrieben. Der Folgende Algorithmus wird angewandt:
+
+  * Analog read value: [0; 1024]
+    * iaq value:         [0; 500]
+    * delta = max-min
+    * offset = 150 - delta/2
+    * 
+    * trigger value sould be trimmed between [100; 200] => f(x) = analog * delta / 1024 + offset
+    * 
+    * Example 1: offset = 100, delta = 100 => f(x)=analog * x/10,24 + 100
+    * Example 2: offset = 130, delta = 40  => f(x)=analog * x/25,6 + 130
+    * Example 3: offset = 50,  delta = 200 => f(x)=analog * x/5,12 + 50
+    */
