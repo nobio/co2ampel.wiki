@@ -80,18 +80,9 @@ Um den Triggerlevel zur Laufzeit einstellen zu können, wird ein Timmerpoti verw
 
 Der Folgende **Algorithmus** wird angewandt: Der IAQ-Wert wird mit einem berechneten Triggerlevel verglichen. Dieser kann um den Mittelpunkt 150 eingestellt werden. Wie weit er sich "entfernen" kann, bestimmen die Parameter `offset` und `delta'. Dabei gilt:
 
-> `delta = max - min`
-
-> `offset = 150 - delta/2`
-
-> `Eingangswert = I` [0; 1024]
-
-> `triggervalue t = t(I) = offset + I * delta / 1024`
-
-Derzeit ist eingestellt (Sourcecode): 
 ```
-    float delta = 100.0;
-    float offset = 150.0 - delta / 2;
-
-    float triggerValue = analogRead(POTI_PIN) * delta / 1024.0 + offset;
+  delta = max - min
+  offset = 150 - delta/2
+  Eingangswert = I [0; 1024]
+  triggervalue t = t(I) = offset + I * delta / 1024
 ```
