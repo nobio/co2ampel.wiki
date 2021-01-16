@@ -35,9 +35,10 @@ PIN Wemo D1 Mini Pro | Port bme680 | Bemerkung
 ---------------------|-------------|-------------------------------
 3V                   | VCC         | Spannung
 GND                  | GND         | Masse
-D1                   | SLC         | SDI/SDA (I2C Communication)
+D1                   | SCL         | SDI/SDA (I2C Communication)
 D2                   | SDA         | SCK/SCL (I2C Communication)
 D6                   | -           | LED (grün)
+D7                   | -           | LED (rot)
 D7                   | -           | LED (rot)
 A0                   | -           | Potentiomenter zum Einstellen des Triggerlevels
 
