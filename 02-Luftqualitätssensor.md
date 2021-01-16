@@ -1,12 +1,29 @@
 # Luftqualitätssensor mit BME680
 
+## BME680
+Verwendeters Entwicklerboard von Joy-IT: https://joy-it.net/de/products/SEN-BME680
+[[/images/SEN-BME680-03g.png|BME680 von Joy-IT]]
+
+[Data Sheet](https://joy-it.net/files/files/Produkte/SEN-BME680/SEN-BME680-Anleitung-27-05-19.pdf)
+
+
+## Verschaltung
+PIN Wemo D1 Mini Pro | Port bme680 | Bemerkung
+---------------------|-------------|-------------------------------
+3V                   | VCC         | Spannung
+GND                  | GND         | Masse
+D1                   | SCL         | SDI/SDA (I2C Communication)
+D2                   | SDA         | SCK/SCL (I2C Communication)
+D6                   | -           | LED (grün)
+D7                   | -           | LED (rot)
+D7                   | -           | LED (rot)
+A0                   | -           | Potentiomenter zum Einstellen des Triggerlevels
+
 ## Wemo D1 Mini Pro
 ### Pinout
 [[/images/WeMosD1Mini_pinout.png|Pinout Wemo D1 Mini Pro]]
 
-## BME680
-Verwendeters Entwicklerboard von Joy-IT: https://joy-it.net/de/products/SEN-BME680
-[[/images/SEN-BME680-03g.png|BME680 von Joy-IT]]
+### Komplette Pinbelegung
 
 Pin    |Function                        |ESP-8266 Pin
 -------|--------------------------------|--------------------------
@@ -26,18 +43,3 @@ G      |Ground	                        |GND
 5V     |5V	                        |-
 3V3    |3.3V	                        |3.3V
 RST    |Reset	                        |RST
-
-[Data Sheet](https://joy-it.net/files/files/Produkte/SEN-BME680/SEN-BME680-Anleitung-27-05-19.pdf)
-
-
-## Verschaltung
-PIN Wemo D1 Mini Pro | Port bme680 | Bemerkung
----------------------|-------------|-------------------------------
-3V                   | VCC         | Spannung
-GND                  | GND         | Masse
-D1                   | SCL         | SDI/SDA (I2C Communication)
-D2                   | SDA         | SCK/SCL (I2C Communication)
-D6                   | -           | LED (grün)
-D7                   | -           | LED (rot)
-D7                   | -           | LED (rot)
-A0                   | -           | Potentiomenter zum Einstellen des Triggerlevels
