@@ -43,3 +43,6 @@ G      |Ground	                        |GND
 5V     |5V	                        |-
 3V3    |3.3V	                        |3.3V
 RST    |Reset	                        |RST
+
+## Programmierung
+Lib: BlueDot BME680 Library by BlueDot
