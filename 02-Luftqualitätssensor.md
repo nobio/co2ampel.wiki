@@ -8,7 +8,7 @@ Verwendeters Entwicklerboard von Joy-IT: https://joy-it.net/de/products/SEN-BME6
 
 
 ## Verschaltung
-PIN Wemo D1 Mini Pro | Port bme680 | Bemerkung
+PIN Wemo D1 Mini Pro/NodeMCU | Port bme680 | Bemerkung
 ---------------------|-------------|-------------------------------
 3V                   | VCC         | Spannung
 GND                  | GND         | Masse
