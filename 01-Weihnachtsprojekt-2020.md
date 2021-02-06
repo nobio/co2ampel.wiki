@@ -1,4 +1,8 @@
 # CO2 Ampel - Weihnachtsprojekt 2020
+## 0. Installation
+* BSEC-Libs über Scetch->Bibliothek einbinden->.ZIP Bibliothek hinzufügen... (Dateiauswahl: `BSEC-Arduino-library-master.zip` (siehe dieses Reep)
+* Anpassungen der platform.txt gem. https://github.com/BoschSensortec/BSEC-Arduino-library; platform.txt befindet sich unter: `/Users/<User>/Library/Arduino15/packages/esp8266/hardware/esp8266/2.5.2/platform.txt`
+
 ## 1. Beschreibung
 Es soll eine CO2-Ampel gebaut werden, die eine Anzeige über die Luftqualität enthält und warnt, wenn die Luftqualität sinkt und der Raum gelüftet werden sollte.
 
